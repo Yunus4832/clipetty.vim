@@ -1,11 +1,14 @@
 *clipetty.txt*  Terminal clipboard provider for Vim
 
                                                         *clipetty*
-Load the provider before selecting it in your vimrc: >
-    runtime plugin/clipetty.vim
+Use the system clipboard for ordinary yanks and puts: >
     set clipboard=unnamedplus
-    set clipmethod=clipetty
 <
+                                                *g:clipetty_auto_enable*
+By default the plugin selects clipetty when 'clipmethod' still has its
+platform default value. Set this option to 0 before plugin loading to
+register only. To select manually after loading, use :set clipmethod=clipetty.
+
 The + and * registers target OSC 52 selections c and p respectively.
 Linewise copies include a final newline. Wayland reads infer the register
 type from the final newline. Block width cannot be recovered from plain text.

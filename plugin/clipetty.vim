@@ -7,6 +7,10 @@ let v:clipproviders['clipetty'] = {
       \ 'copy': {'+': 'clipetty#copy', '*': 'clipetty#copy'},
       \ 'paste': {'+': 'clipetty#paste', '*': 'clipetty#paste'},
       \ }
-if &clipmethod =~# '\<clipetty\>'
-  clipreset
+
+" Leave non-default provider choices alone.
+let s:default_method = has('unix') ? 'wayland,x11' : (has('vms') ? 'x11' : '')
+if get(g:, 'clipetty_auto_enable', 1) && &clipmethod ==# s:default_method
+      \ && v:clipproviders.clipetty.available()
+  set clipmethod=clipetty
 endif
