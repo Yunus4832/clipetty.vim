@@ -1,0 +1,27 @@
+*clipetty.txt*  Terminal clipboard provider for Vim
+
+                                                        *clipetty*
+Load the provider before selecting it in your vimrc: >
+    runtime plugin/clipetty.vim
+    set clipboard=unnamedplus
+    set clipmethod=clipetty
+<
+The + and * registers target OSC 52 selections c and p respectively.
+Linewise copies include a final newline. Wayland reads infer the register
+type from the final newline. Block width cannot be recovered from plain text.
+
+                                                *g:clipetty_tmux_depth*
+Number of tmux DCS wrappers, from 0 to 8. Defaults to 1 when $TMUX is
+nonempty and 0 otherwise. Each layer needs allow-passthrough enabled.
+
+                                                *g:clipetty_max_bytes*
+Maximum raw bytes including the final newline. Default 0 (unlimited).
+An oversized selection is skipped with a warning, never truncated.
+
+                                                *g:clipetty_osc52_paste*
+Default 0. Set to 1 to request a terminal clipboard read via Vim's bundled
+osc52 package when local Wayland access is unavailable outside tmux.
+Requires terminal permission and may block waiting for a response.
+Inside tmux use the terminal paste shortcut for remote reads.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
