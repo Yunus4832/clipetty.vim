@@ -2,7 +2,7 @@
 
 为终端 Vim 提供系统剪贴板访问。复制通过 OSC 52 发往当前终端，在 tmux 内自动封装一次 DCS。读取本地 Wayland 剪贴板时，插件按需查询窗格所属会话的环境，避免沿用旧 SSH 窗格里的显示器信息。
 
-需要支持 `v:clipproviders`、`base64_encode()` 和 `echoraw()` 的 Vim（已测试 Vim 9.2），以及允许 OSC 52 写入的终端。tmux 需要开启 `allow-passthrough`。读取 Wayland 剪贴板需要 `wl-paste`。
+需要 Vim9 脚本、`+clipboard_provider`、`v:clipproviders`、`clipmethod`、`str2blob()`、`base64_encode()` 和 `echoraw()`（已测试 Vim 9.2）。缺少任一必要接口时插件直接退出，不修改剪贴板配置。终端需允许 OSC 52 写入。tmux 需要开启 `allow-passthrough`。读取 Wayland 剪贴板需要 `wl-paste`。
 
 ## 临时试用
 

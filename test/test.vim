@@ -5,6 +5,7 @@ call assert_equal(plain, clipetty#sequence('+', 'V', ['abc']))
 call assert_equal("\e]52;p;5Lit\e\\", clipetty#sequence('*', 'v', ['中']))
 call assert_equal("\e]52;c;YQpi\e\\", clipetty#sequence('+', 'v', ['a','b']))
 call assert_equal("\e]52;c;YQoK\e\\", clipetty#sequence('+', 'V', ['a','']))
+defcompile clipetty#copy
 let g:clipetty_tmux_depth = 1
 let wrapped = "\ePtmux;\e\e]52;c;YWJjCg==\e\e\\\e\\"
 call assert_equal(wrapped, clipetty#sequence('+', 'V', ['abc']))
